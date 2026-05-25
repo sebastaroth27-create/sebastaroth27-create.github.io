@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Focalización Narrativa — Gérard Genette</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --purple-50:#EEEDFE;--purple-200:#AFA9EC;--purple-600:#534AB7;--purple-800:#3C3489;--purple-900:#26215C;
+    --teal-50:#E1F5EE;--teal-200:#5DCAA5;--teal-600:#0F6E56;--teal-800:#085041;
+    --coral-50:#FAECE7;--coral-200:#F0997B;--coral-600:#993C1D;--coral-800:#712B13;
+    --green-50:#EAF3DE;--green-800:#27500A;
+    --red-50:#FCEBEB;--red-600:#A32D2D;--red-800:#791F1F;
+    --gray-50:#F1EFE8;--gray-400:#888780;--gray-600:#5F5E5A;
+    --bg:#ffffff;--bg2:#f8f7f4;--bg3:#f1f0ec;
+    --text:#1a1917;--text2:#5a5956;--text3:#888780;
+    --border:rgba(0,0,0,0.10);--border2:rgba(0,0,0,0.18);
+    --radius:10px;--radius-lg:14px;
+    --sans:system-ui,-apple-system,'Segoe UI',sans-serif;
+    --serif:Georgia,'Times New Roman',serif;
+  }
+  body { font-family:var(--sans); background:var(--bg2); color:var(--text); min-height:100vh; line-height:1.6; }
+
+  header { background:var(--purple-900); color:#fff; padding:3rem 1.5rem 2.5rem; text-align:center; }
+  .header-badge { display:inline-block; background:rgba(255,255,255,0.15); color:rgba(255,255,255,0.85); font-size:12px; letter-spacing:0.08em; padding:4px 14px; border-radius:20px; margin-bottom:1rem; text-transform:uppercase; }
+  header h1 { font-size:clamp(1.6rem,4vw,2.4rem); font-weight:600; margin-bottom:0.5rem; line-height:1.2; }
+  header p { font-size:1rem; color:rgba(255,255,255,0.7); max-width:540px; margin:0 auto; }
+
+  nav { background:var(--bg); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:100; }
+  .nav-inner { max-width:860px; margin:0 auto; display:flex; overflow-x:auto; scrollbar-width:none; }
+  .nav-inner::-webkit-scrollbar { display:none; }
+  .tab-btn { flex-shrink:0; padding:1rem 1.5rem; border:none; background:none; font-size:14px; font-family:var(--sans); color:var(--text3); cursor:pointer; border-bottom:2px solid transparent; transition:all 0.15s; }
+  .tab-btn:hover { color:var(--text); }
+  .tab-btn.active { color:var(--purple-800); border-bottom-color:var(--purple-600); font-weight:500; }
+
+  main { max-width:860px; margin:0 auto; padding:2rem 1.25rem 4rem; }
+  .panel { display:none; }
+  .panel.active { display:block; }
+  .section-intro { font-size:15px; color:var(--text2); line-height:1.7; margin-bottom:2rem; max-width:680px; }
+  .section-intro strong { color:var(--text); font-weight:500; }
+
+  .tipo-card { background:var(--bg); border:1px solid var(--border); border-radius:var(--radius-lg); padding:1.5rem; margin-bottom:1.25rem; }
+  .tipo-header { display:flex; align-items:center; gap:12px; margin-bottom:1rem; }
+  .tipo-icon { width:40px; height:40px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:20px; }
+  .icon-cero{background:var(--purple-50)} .icon-interna{background:var(--teal-50)} .icon-externa{background:var(--coral-50)}
+  .tipo-meta { display:flex; flex-direction:column; gap:2px; }
+  .tipo-badge { font-size:11px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; padding:2px 10px; border-radius:20px; display:inline-block; width:fit-content; }
+  .badge-cero{background:var(--purple-50);color:var(--purple-800)} .badge-interna{background:var(--teal-50);color:var(--teal-800)} .badge-externa{background:var(--coral-50);color:var(--coral-800)}
+  .formula { font-size:12px; color:var(--text3); font-family:var(--serif); font-style:italic; }
+  .tipo-title { font-size:17px; font-weight:600; margin-bottom:0.5rem; color:var(--text); }
+  .tipo-def { font-size:14px; color:var(--text2); line-height:1.7; margin-bottom:1rem; }
+  .section-label { font-size:11px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--text3); margin-bottom:6px; }
+  .ejemplo-box { background:var(--bg2); border-radius:var(--radius); padding:14px 16px; border-left:3px solid var(--border2); font-family:var(--serif); font-size:14px; line-height:1.8; color:var(--text); margin-bottom:12px; }
+  .ejemplo-source { font-size:12px; color:var(--text3); margin-top:6px; font-family:var(--sans); }
+  .analisis-box { background:var(--bg3); border-radius:var(--radius); padding:12px 14px; font-size:13px; color:var(--text2); line-height:1.6; }
+
+  .table-wrap { overflow-x:auto; border-radius:var(--radius-lg); border:1px solid var(--border); background:var(--bg); }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  thead th { background:var(--gray-50); padding:12px 16px; text-align:left; font-weight:600; font-size:12px; letter-spacing:0.04em; color:var(--text2); border-bottom:1px solid var(--border); }
+  tbody td { padding:14px 16px; border-bottom:1px solid var(--border); vertical-align:top; line-height:1.6; }
+  tbody tr:last-child td { border-bottom:none; }
+  tbody tr:hover td { background:var(--bg2); }
+  .dot { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:8px; vertical-align:2px; }
+  .dot-cero{background:var(--purple-600)} .dot-interna{background:var(--teal-600)} .dot-externa{background:var(--coral-600)}
+  code { font-family:monospace; background:var(--bg3); padding:2px 7px; border-radius:5px; font-size:13px; }
+  .nota-pie { font-size:12px; color:var(--text3); margin-top:1rem; }
+  .concepto-box { background:var(--gray-50); border:1px solid var(--border); border-radius:var(--radius-lg); padding:1.5rem; margin-top:2rem; }
+  .concepto-box h3 { font-size:15px; font-weight:600; margin-bottom:0.75rem; }
+  .concepto-box p { font-size:14px; color:var(--text2); line-height:1.7; }
+  .concepto-box p+p { margin-top:0.75rem; }
+
+  /* ── REGISTRO ── */
+  #registro-screen {
+    background:var(--bg);
+    border:1px solid var(--border);
+    border-radius:var(--radius-lg);
+    padding:2.5rem 2rem;
+    max-width:460px;
+    margin:0 auto;
+    text-align:center;
+  }
+  #registro-screen h2 { font-size:1.4rem; font-weight:600; margin-bottom:0.5rem; }
+  #registro-screen .sub { font-size:14px; color:var(--text2); line-height:1.6; margin-bottom:1.5rem; }
+  .btn-forms {
+    display:inline-block;
+    padding:12px 24px;
+    background:var(--teal-600);
+    color:#fff;
+    border-radius:var(--radius);
+    font-size:15px;
+    font-weight:500;
+    text-decoration:none;
+    margin-bottom:1.75rem;
+    transition:background 0.15s;
+  }
+  .btn-forms:hover { background:var(--teal-800); }
+  .divider { font-size:13px; color:var(--text3); margin-bottom:1.25rem; display:flex; align-items:center; gap:10px; }
+  .divider::before, .divider::after { content:''; flex:1; height:1px; background:var(--border2); }
+  #input-nombre {
+    width:100%;
+    padding:12px 16px;
+    border:2px solid var(--border2);
+    border-radius:var(--radius);
+    font-size:15px;
+    font-family:var(--sans);
+    color:var(--text);
+    outline:none;
+    transition:border-color 0.15s;
+    margin-bottom:6px;
+  }
+  #input-nombre:focus { border-color:var(--purple-600); box-shadow:0 0 0 3px var(--purple-50); }
+  #nombre-error { font-size:13px; color:var(--red-600); min-height:18px; margin-bottom:10px; text-align:left; }
+  .btn-iniciar {
+    width:100%;
+    padding:13px;
+    background:var(--purple-900);
+    color:#fff;
+    border:none;
+    border-radius:var(--radius);
+    font-size:15px;
+    font-family:var(--sans);
+    font-weight:500;
+    cursor:pointer;
+    transition:background 0.15s;
+  }
+  .btn-iniciar:hover { background:var(--purple-800); }
+
+  /* ── ACTIVIDAD ── */
+  #actividad-body { display:none; }
+  .nombre-badge { display:inline-flex; align-items:center; gap:8px; background:var(--purple-50); border:1px solid var(--purple-200); border-radius:20px; padding:6px 14px; font-size:14px; color:var(--purple-800); font-weight:500; margin-bottom:1.5rem; }
+  .act-intro { font-size:14px; color:var(--text2); line-height:1.7; margin-bottom:1.5rem; background:var(--purple-50); border-radius:var(--radius); padding:14px 18px; border-left:3px solid var(--purple-200); }
+  .progress-row { display:flex; gap:6px; margin-bottom:1.5rem; }
+  .progress-dot { width:10px; height:10px; border-radius:50%; background:var(--border2); transition:background 0.2s; }
+  .progress-dot.done { background:var(--purple-600); }
+  .frag-card { background:var(--bg); border:1px solid var(--border); border-radius:var(--radius-lg); padding:1.5rem; margin-bottom:1.25rem; }
+  .frag-num { font-size:11px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--text3); margin-bottom:10px; }
+  .frag-text { font-family:var(--serif); font-size:15px; line-height:1.8; background:var(--bg2); border-radius:var(--radius); padding:14px 18px; border-left:3px solid var(--border); margin-bottom:1.25rem; }
+  .field-label { font-size:13px; color:var(--text2); margin-bottom:6px; display:block; }
+  .field-group { margin-bottom:1rem; }
+  select, textarea { width:100%; font-family:var(--sans); font-size:14px; padding:10px 14px; border-radius:var(--radius); border:1px solid var(--border2); background:var(--bg); color:var(--text); outline:none; transition:border-color 0.15s; }
+  select:focus, textarea:focus { border-color:var(--purple-600); box-shadow:0 0 0 3px var(--purple-50); }
+  textarea { resize:vertical; min-height:70px; line-height:1.6; }
+  .frag-feedback { padding:12px 16px; border-radius:var(--radius); font-size:14px; line-height:1.6; margin-top:1rem; display:none; }
+  .frag-feedback.ok { background:var(--green-50); color:var(--green-800); border:1px solid #C0DD97; }
+  .frag-feedback.err { background:var(--red-50); color:var(--red-800); border:1px solid #F7C1C1; }
+  .frag-feedback strong { font-weight:600; display:block; margin-bottom:4px; }
+  .btn-verificar { padding:12px 28px; background:var(--purple-900); color:#fff; border:none; border-radius:var(--radius); font-size:15px; font-family:var(--sans); font-weight:500; cursor:pointer; transition:background 0.15s; margin-top:0.5rem; }
+  .btn-verificar:hover { background:var(--purple-800); }
+  .score-box { background:var(--purple-50); border:1px solid var(--purple-200); border-radius:var(--radius-lg); padding:1.25rem 1.5rem; display:none; margin-top:1.5rem; }
+  .score-box.visible { display:flex; align-items:center; gap:1rem; }
+  .score-num { font-size:2.5rem; font-weight:700; color:var(--purple-800); line-height:1; }
+  .score-text strong { display:block; font-size:16px; font-weight:600; color:var(--purple-800); }
+  .score-text span { font-size:14px; color:var(--purple-800); }
+
+  footer { text-align:center; padding:2rem 1rem; font-size:13px; color:var(--text3); border-top:1px solid var(--border); background:var(--bg); }
+  @media(max-width:600px){ header{padding:2rem 1rem 1.5rem} main{padding:1.5rem 1rem 3rem} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-badge">Actividad de narratología</div>
+  <h1>Focalización narrativa</h1>
+  <p>Según Gérard Genette, <em>Figures III</em> (1972)</p>
+</header>
+
+<nav>
+  <div class="nav-inner">
+    <button class="tab-btn active" onclick="showPanel('teoria',this)">📖 Teoría</button>
+    <button class="tab-btn" onclick="showPanel('esquema',this)">📊 Esquema comparativo</button>
+    <button class="tab-btn" onclick="showPanel('actividad',this)">✏️ Actividad práctica</button>
+    <button class="tab-btn" onclick="showPanel('glosario',this)">📚 Glosario</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- TEORÍA -->
+<div class="panel active" id="panel-teoria">
+  <p class="section-intro">Genette distingue en su narratología la <strong>voz</strong> (¿quién narra?) de la <strong>focalización</strong> (¿quién percibe?). La focalización es el modo en que se regula la información narrativa según el punto de vista perceptivo adoptado en el relato.</p>
+
+  <div class="tipo-card">
+    <div class="tipo-header">
+      <div class="tipo-icon icon-cero">🔭</div>
+      <div class="tipo-meta"><span class="tipo-badge badge-cero">Focalización cero</span><span class="formula">Narrador &gt; personaje</span></div>
+    </div>
+    <div class="tipo-title">Narrador omnisciente</div>
+    <p class="tipo-def">El narrador sabe más que cualquier personaje. Tiene acceso ilimitado a los pensamientos, emociones, pasado y futuro de todos los personajes simultáneamente.</p>
+    <div class="section-label">Ejemplo literario</div>
+    <div class="ejemplo-box">«Vronsky nunca había conocido la vida familiar, y su madre era una mujer de mundo brillante. En su infancia y juventud había tenido escaso contacto con ella; había sido educado en un cuerpo de cadetes.»<div class="ejemplo-source">— L. Tolstói, <em>Ana Karénina</em> (1878)</div></div>
+    <div class="section-label">¿Qué ocurre aquí?</div>
+    <div class="analisis-box">El narrador accede libremente a la historia de vida completa de Vronsky sin que el personaje la haya comunicado a nadie dentro del relato.</div>
+  </div>
+
+  <div class="tipo-card">
+    <div class="tipo-header">
+      <div class="tipo-icon icon-interna">👁️</div>
+      <div class="tipo-meta"><span class="tipo-badge badge-interna">Focalización interna</span><span class="formula">Narrador = personaje</span></div>
+    </div>
+    <div class="tipo-title">Narrador desde la conciencia del personaje</div>
+    <p class="tipo-def">El narrador sabe lo mismo que un personaje focal. La información se filtra por su conciencia, percepciones y emociones.</p>
+    <div class="section-label">Ejemplo literario</div>
+    <div class="ejemplo-box">«La señora Dalloway dijo que ella misma compraría las flores. Y entonces, pensó Clarissa Dalloway, qué mañana tan fresca, como si fuera para niños en la playa.»<div class="ejemplo-source">— V. Woolf, <em>Mrs. Dalloway</em> (1925)</div></div>
+    <div class="section-label">¿Qué ocurre aquí?</div>
+    <div class="analisis-box">Todo se percibe y se filtra desde la conciencia de Clarissa. El narrador no sabe nada que ella no piense o sienta en ese instante.</div>
+  </div>
+
+  <div class="tipo-card">
+    <div class="tipo-header">
+      <div class="tipo-icon icon-externa">🎥</div>
+      <div class="tipo-meta"><span class="tipo-badge badge-externa">Focalización externa</span><span class="formula">Narrador &lt; personaje</span></div>
+    </div>
+    <div class="tipo-title">Narrador como observador externo</div>
+    <p class="tipo-def">El narrador sabe menos que el personaje. Solo describe comportamientos observables desde el exterior sin acceso a pensamientos ni estados internos.</p>
+    <div class="section-label">Ejemplo literario</div>
+    <div class="ejemplo-box">«Llegaron a la orilla del mar y el hombre dijo: "¿Qué ves?" La mujer no respondió. Miraba hacia el agua. Él encendió un cigarrillo y esperó.»<div class="ejemplo-source">— Estilo característico de E. Hemingway</div></div>
+    <div class="section-label">¿Qué ocurre aquí?</div>
+    <div class="analisis-box">El narrador registra únicamente acciones visibles. La razón del silencio de la mujer, lo que piensa, lo que siente: todo permanece opaco.</div>
+  </div>
+
+  <div class="concepto-box">
+    <h3>⚠️ Distinción fundamental en Genette</h3>
+    <p>Genette advierte que la tradición crítica confundió frecuentemente <strong>¿quién ve?</strong> (focalización) con <strong>¿quién habla?</strong> (voz narrativa). Son independientes entre sí.</p>
+    <p>Ejemplo: en <em>El extranjero</em> de Camus, el narrador es Meursault en primera persona, pero la focalización es casi externa: no procesa emocionalmente casi nada de lo que ocurre.</p>
+  </div>
+</div>
+
+<!-- ESQUEMA -->
+<div class="panel" id="panel-esquema">
+  <p class="section-intro">Cuadro sinóptico de los tres tipos de focalización según <em>Figures III</em> (Genette, 1972).</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Tipo</th><th>Fórmula</th><th>Información disponible</th><th>Efecto en el lector</th><th>Ejemplos</th></tr></thead>
+      <tbody>
+        <tr><td><span class="dot dot-cero"></span><strong>Focalización cero</strong></td><td><code>N &gt; P</code></td><td>Acceso total a todos los personajes</td><td>Autoridad narrativa; visión panorámica</td><td>Tolstói, Flaubert, García Márquez</td></tr>
+        <tr><td><span class="dot dot-interna"></span><strong>Focalización interna</strong></td><td><code>N = P</code></td><td>Solo lo que el personaje focal percibe</td><td>Identificación, empatía, inmersión</td><td>Woolf, James, Proust, Kafka</td></tr>
+        <tr><td><span class="dot dot-externa"></span><strong>Focalización externa</strong></td><td><code>N &lt; P</code></td><td>Solo conductas externas observables</td><td>Extrañamiento, ambigüedad, tensión</td><td>Hemingway, Robbe-Grillet</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="nota-pie">* N = narrador · P = personaje</p>
+  <div class="concepto-box" style="margin-top:1.5rem">
+    <h3>Variantes de la focalización interna</h3>
+    <p><strong>Fija:</strong> un único personaje focal. <em>Ej.: El extranjero.</em></p>
+    <p><strong>Variable:</strong> el foco cambia según capítulos. <em>Ej.: Madame Bovary.</em></p>
+    <p><strong>Múltiple:</strong> mismo evento desde distintos focos. <em>Ej.: Las olas de Woolf.</em></p>
+  </div>
+</div>
+
+<!-- ACTIVIDAD -->
+<div class="panel" id="panel-actividad">
+
+  <!-- REGISTRO -->
+  <div id="registro-screen">
+    <div style="font-size:2.5rem;margin-bottom:1rem">✍️</div>
+    <h2>Registro</h2>
+    <p class="sub">Antes de comenzar, regístrate con el docente haciendo clic en el botón. Luego escribe tu nombre abajo para iniciar.</p>
+    <a class="btn-forms" href="https://docs.google.com/forms/d/e/1FAIpQLSe15VOCGzOrn6fNYP6Du7op4QZm1dW68P-z-VjgAv8u73AnAA/viewform?usp=publish-editor" target="_blank">📋 Ir al formulario de registro</a>
+    <div class="divider">luego escribe tu nombre aquí</div>
+    <input type="text" id="input-nombre" placeholder="Nombre completo" maxlength="80" onkeydown="if(event.key==='Enter') iniciarActividad()">
+    <div id="nombre-error"></div>
+    <button class="btn-iniciar" onclick="iniciarActividad()">Comenzar actividad →</button>
+  </div>
+
+  <!-- CUERPO -->
+  <div id="actividad-body">
+    <div class="nombre-badge">👤 <span id="nombre-display"></span></div>
+    <div class="act-intro">📋 <strong>Instrucciones:</strong> Lee cada fragmento, selecciona el tipo de focalización y escribe una justificación. Al terminar pulsa <em>Verificar respuestas</em>.</div>
+
+    <div class="progress-row">
+      <div class="progress-dot" id="pd1"></div>
+      <div class="progress-dot" id="pd2"></div>
+      <div class="progress-dot" id="pd3"></div>
+      <div class="progress-dot" id="pd4"></div>
+    </div>
+
+    <!-- F1 -->
+    <div class="frag-card">
+      <div class="frag-num">Fragmento 1 de 4</div>
+      <div class="frag-text">«Gregor Samsa, al despertar una mañana de un sueño intranquilo, se encontró en su cama convertido en un monstruoso insecto. Estaba echado sobre su duro caparazón y, al alzar la cabeza, vio su vientre convexo y pardo. Sus muchas patas, penosamente delgadas, le vibraban desordenadamente ante los ojos.»</div>
+      <div class="field-group">
+        <label class="field-label">Tipo de focalización:</label>
+        <select id="sel1" onchange="marcarProgreso(1)">
+          <option value="">— selecciona —</option>
+          <option value="cero">Focalización cero</option>
+          <option value="interna">Focalización interna</option>
+          <option value="externa">Focalización externa</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Justificación:</label>
+        <textarea id="just1" placeholder="¿En qué elementos del texto basas tu respuesta?" oninput="marcarProgreso(1)"></textarea>
+      </div>
+      <div class="frag-feedback" id="fb1"></div>
+    </div>
+
+    <!-- F2 -->
+    <div class="frag-card">
+      <div class="frag-num">Fragmento 2 de 4</div>
+      <div class="frag-text">«Tenía nueve años y aún no había leído a Dickens, pero los libros ya eran para él un territorio de placeres secretos. Su madre lo ignoraba. Su padre lo ignoraba también, pero de una manera distinta: con una brutalidad sorda que el niño aún no sabía nombrar. Nadie en aquella casa pensaba en él cuando cerraban las puertas.»</div>
+      <div class="field-group">
+        <label class="field-label">Tipo de focalización:</label>
+        <select id="sel2" onchange="marcarProgreso(2)">
+          <option value="">— selecciona —</option>
+          <option value="cero">Focalización cero</option>
+          <option value="interna">Focalización interna</option>
+          <option value="externa">Focalización externa</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Justificación:</label>
+        <textarea id="just2" placeholder="¿En qué elementos del texto basas tu respuesta?" oninput="marcarProgreso(2)"></textarea>
+      </div>
+      <div class="frag-feedback" id="fb2"></div>
+    </div>
+
+    <!-- F3 -->
+    <div class="frag-card">
+      <div class="frag-num">Fragmento 3 de 4</div>
+      <div class="frag-text">«El hombre llegó al pueblo al mediodía. Ató el caballo al poste frente a la cantina, empujó la puerta batiente y ordenó un whisky. No habló con nadie. Bebió de pie, con los codos en la barra. Dejó una moneda sobre la madera y salió sin volver la cabeza.»</div>
+      <div class="field-group">
+        <label class="field-label">Tipo de focalización:</label>
+        <select id="sel3" onchange="marcarProgreso(3)">
+          <option value="">— selecciona —</option>
+          <option value="cero">Focalización cero</option>
+          <option value="interna">Focalización interna</option>
+          <option value="externa">Focalización externa</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Justificación:</label>
+        <textarea id="just3" placeholder="¿En qué elementos del texto basas tu respuesta?" oninput="marcarProgreso(3)"></textarea>
+      </div>
+      <div class="frag-feedback" id="fb3"></div>
+    </div>
+
+    <!-- F4 -->
+    <div class="frag-card">
+      <div class="frag-num">Fragmento 4 de 4</div>
+      <div class="frag-text">«Isabel había pasado toda la noche pensando en lo que su madre le había dicho. Las palabras giraban sin cesar: no eras lo que esperábamos. Sabía que era injusto sentirlo así, sabía que el dolor es a veces solo miedo disfrazado, pero no podía evitar que le ardiera el pecho cada vez que trataba de comprender.»</div>
+      <div class="field-group">
+        <label class="field-label">Tipo de focalización:</label>
+        <select id="sel4" onchange="marcarProgreso(4)">
+          <option value="">— selecciona —</option>
+          <option value="cero">Focalización cero</option>
+          <option value="interna">Focalización interna</option>
+          <option value="externa">Focalización externa</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Justificación:</label>
+        <textarea id="just4" placeholder="¿En qué elementos del texto basas tu respuesta?" oninput="marcarProgreso(4)"></textarea>
+      </div>
+      <div class="frag-feedback" id="fb4"></div>
+    </div>
+
+    <button class="btn-verificar" onclick="verificar()">Verificar respuestas</button>
+
+    <div class="score-box" id="score-box">
+      <div class="score-num" id="score-num"></div>
+      <div class="score-text">
+        <strong id="score-title"></strong>
+        <span id="score-msg"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GLOSARIO -->
+<div class="panel" id="panel-glosario">
+  <p class="section-intro">Conceptos clave de la narratología de Genette relacionados con la perspectiva narrativa.</p>
+  <div class="tipo-card"><div class="tipo-title">Focalización</div><p class="tipo-def">Concepto propuesto por Genette para sustituir la ambigua noción de «punto de vista». Responde a la pregunta: <em>¿quién ve?</em></p></div>
+  <div class="tipo-card"><div class="tipo-title">Voz narrativa</div><p class="tipo-def">Distinta de la focalización. Responde a <em>¿quién habla?</em> Se clasifica en homodiegética (narrador dentro) y heterodiegética (narrador fuera).</p></div>
+  <div class="tipo-card"><div class="tipo-title">Paralepsis</div><p class="tipo-def">Infracción por exceso: el narrador da más información de la que el tipo adoptado permitiría.</p></div>
+  <div class="tipo-card"><div class="tipo-title">Paralipsis</div><p class="tipo-def">Infracción por defecto: el narrador omite deliberadamente información que el tipo adoptado sí debería incluir.</p></div>
+  <div class="concepto-box">
+    <h3>📖 Referencia principal</h3>
+    <p>Genette, G. (1972). <em>Figures III</em>. París: Éditions du Seuil.<br>Traducción: Genette, G. (1989). <em>Figuras III</em>. Barcelona: Lumen.</p>
+  </div>
+</div>
+
+</main>
+
+<footer>Actividad basada en: Genette, G. (1972). <em>Figures III</em>. Éditions du Seuil · Material de apoyo para narratología</footer>
+
+<script>
+  const correctas = { 1:'interna', 2:'cero', 3:'externa', 4:'interna' };
+  const explicaciones = {
+    1:'Focalización interna: todo se percibe desde la conciencia de Gregor. El narrador solo accede a lo que él mismo descubre de su propio cuerpo al despertar. Fórmula: narrador = personaje.',
+    2:'Focalización cero: el narrador accede simultáneamente al mundo interior del niño, de la madre y del padre, y emite juicios sobre toda la dinámica familiar. Ningún personaje podría saberlo todo a la vez. Fórmula: narrador > personaje.',
+    3:'Focalización externa: el narrador registra únicamente acciones observables, como una cámara. No hay acceso a ningún pensamiento ni emoción del personaje. Fórmula: narrador < personaje.',
+    4:'Focalización interna: la narración está restringida a la vida interior de Isabel — sus pensamientos recurrentes, su razonamiento y su sensación física. El narrador no sabe nada que ella no esté viviendo en ese instante. Fórmula: narrador = personaje.'
+  };
+  const mensajes = [
+    { t:'¡Excelente!', m:'Has identificado correctamente los cuatro tipos. Dominas el concepto de Genette.' },
+    { t:'Muy bien.', m:'Tres de cuatro correctas. Revisa el fragmento incorrecto.' },
+    { t:'Buen avance.', m:'Dos de cuatro. Relee la teoría y observa qué información maneja el narrador en cada caso.' },
+    { t:'Sigue practicando.', m:'Una correcta. Vuelve a la pestaña Teoría antes de intentarlo de nuevo.' },
+    { t:'Repasa la teoría.', m:'Ninguna correcta. Vuelve a la pestaña Teoría y analiza la fórmula de Genette para cada tipo.' }
+  ];
+
+  function showPanel(id, btn) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('panel-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function iniciarActividad() {
+    const val = document.getElementById('input-nombre').value.trim();
+    const err = document.getElementById('nombre-error');
+    if (val.length < 3) {
+      err.textContent = 'Por favor ingresa tu nombre completo (mínimo 3 caracteres).';
+      return;
+    }
+    err.textContent = '';
+    document.getElementById('registro-screen').style.display = 'none';
+    document.getElementById('actividad-body').style.display = 'block';
+    document.getElementById('nombre-display').textContent = val;
+  }
+
+  function marcarProgreso(n) {
+    const sel = document.getElementById('sel' + n).value;
+    const just = document.getElementById('just' + n).value.trim();
+    document.getElementById('pd' + n).classList.toggle('done', !!(sel && just.length > 5));
+  }
+
+  function verificar() {
+    let aciertos = 0;
+    [1,2,3,4].forEach(function(n) {
+      const sel = document.getElementById('sel' + n).value;
+      const fb  = document.getElementById('fb' + n);
+      fb.style.display = 'block';
+      if (!sel) {
+        fb.className = 'frag-feedback err';
+        fb.innerHTML = '<strong>Sin respuesta.</strong> Selecciona una opción para este fragmento.';
+        return;
+      }
+      if (sel === correctas[n]) {
+        aciertos++;
+        fb.className = 'frag-feedback ok';
+        fb.innerHTML = '<strong>✓ Correcto.</strong> ' + explicaciones[n];
+        document.getElementById('pd' + n).classList.add('done');
+      } else {
+        fb.className = 'frag-feedback err';
+        fb.innerHTML = '<strong>✗ No exacto.</strong> ' + explicaciones[n];
+      }
+    });
+
+    var box = document.getElementById('score-box');
+    box.classList.add('visible');
+    document.getElementById('score-num').textContent  = aciertos + '/4';
+    document.getElementById('score-title').textContent = mensajes[4 - aciertos].t;
+    document.getElementById('score-msg').textContent   = mensajes[4 - aciertos].m;
+    box.scrollIntoView({ behavior:'smooth', block:'nearest' });
+  }
+</script>
+</body>
+</html>
